@@ -25,12 +25,25 @@ CarePulse is a full-stack enterprise-style web application for healthcare produc
 - Seed data and database setup scripts
 
 ## Project structure
-- `frontend/` — React UI
-- `PulseAPI/` — Bun/Express API
-- `app/` — FastAPI AI assistant microservice
-- `data/` — synthetic large-scale data files for demos and testing
-- `docs/` — API docs and data model docs
-- `screenshots/` — submission screenshots
+```
+.
+├── PulseAPI/            # Bun/Express API (SQLite via bun:sqlite)
+│   ├── index.js         # API entry point (port 8080)
+│   ├── setup.js         # creates the schema in marketing.db
+│   ├── seed.js          # loads demo data
+│   ├── schema.sql
+│   ├── db/  middleware/  routes/  utils/
+│   └── package.json
+├── app/                 # FastAPI AI assistant microservice
+│   ├── main.py  assistant.py  models.py  tools.py
+├── frontend/            # React + Vite UI
+├── data/                # synthetic CSV/SQL data files for demos and testing
+├── docs/                # API docs and data model docs
+├── screenshots/         # submission screenshots
+├── requirements.txt     # Python dependencies for app/
+├── run.sh               # starts the AI service (run from the repo root)
+└── .env.example         # environment template for the API and AI service
+```
 
 ## Run the project
 Open **three terminals** from the project root.
@@ -46,13 +59,13 @@ bun run dev
 Runs on `http://localhost:8080`
 
 ### 2. AI assistant service
+Run these from the **project root**, because `run.sh` starts `uvicorn app.main:app`, which imports the `app` package:
 ```bash
-cd app
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r ../requirements.txt
-cp ../.env.example ../.env
-bash ../run.sh
+pip install -r requirements.txt
+cp .env.example .env   # optionally set OPENAI_API_KEY
+bash run.sh
 ```
 Runs on `http://127.0.0.1:8000`
 Docs on `http://127.0.0.1:8000/docs`

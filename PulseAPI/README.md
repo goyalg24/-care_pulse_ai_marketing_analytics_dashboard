@@ -1,4 +1,6 @@
-# pulseapi
+# PulseAPI
+
+Bun + Express backend for CarePulse. It uses a local SQLite database (`marketing.db`, created in this folder through `bun:sqlite`) and serves the REST API under `/api` on port 8080 (or `PORT`).
 
 To install dependencies:
 
@@ -6,10 +8,19 @@ To install dependencies:
 bun install
 ```
 
-To run:
+To create the schema and load the seed data:
 
 ```bash
-bun run index.ts
+bun run setup
+bun run seed
 ```
 
-This project was created using `bun init` in bun v1.3.10. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+To run the API (this runs `bun run index.js`):
+
+```bash
+bun run dev
+```
+
+Environment variables (see `../.env.example`): `PORT`, `CLIENT_ORIGIN`, `JWT_SECRET`, `AI_BASE_URL`.
+
+See `../docs/API_DOCUMENTATION.md` for the route reference.

@@ -1,10 +1,27 @@
+# OS / editor
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
 .venv/
+venv/
 __pycache__/
+*.pyc
+
+# Node
 node_modules/
 frontend/node_modules/
 PulseAPI/node_modules/
 frontend/dist/
+dist/
+
+# Local database
 PulseAPI/marketing.db
+
+# Environment files (keep the .env.example templates)
 .env
 frontend/.env
+!.env.example
